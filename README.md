@@ -48,6 +48,10 @@ Connect your Zotero account to import your existing library and keep it automati
 
 Generate audio overviews of your papers for when reading isn't an option.
 
+### Write research drafts
+
+Open a project and choose **Research drafts** to generate a cited paper or thesis from the project's paper library. Draft jobs run in the background and produce PDF and DOCX exports. OpenDraft is installed in the server environment and remains MIT-licensed; see [engine/README.md](./engine/README.md) for engine behavior and model settings.
+
 ## Self-hosting
 
 Open Paper is open source, and you can run the full stack yourself. Fair warning: it's built primarily as a hosted service and isn't optimized for self-hosting, so expect some assembly (Postgres, S3-compatible storage, LLM API keys, background workers). The setup in [DEVELOPMENT.md](./DEVELOPMENT.md) is the best starting point.

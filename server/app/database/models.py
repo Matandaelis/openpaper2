@@ -964,6 +964,48 @@ def _chart_field_payload(field) -> Optional[dict]:
     return {"key": field.key, "label": field.label, "unit": field.unit}
 
 
+class DraftGenerationJob(Base):
+    """A pollable OpenDraft generation request owned by a project."""
+
+    __tablename__ = "draft_generation_jobs"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id = Column(
+        UUID(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    project_id = Column(
+        UUID(as_uuid=True),
+        ForeignKey("project.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    topic = Column(Text, nullable=False)
+    academic_level = Column(String, nullable=False, default="master")
+    language = Column(String, nullable=False, default="en")
+    citation_style = Column(String, nullable=False, default="apa")
+    output_type = Column(String, nullable=False, default="full")
+    paper_ids = Column(JSONB, nullable=False, default=list)
+    status = Column(String, nullable=False, default=JobStatus.PENDING)
+    status_message = Column(String, nullable=True)
+    error_message = Column(Text, nullable=True)
+    pdf_object_key = Column(String, nullable=True)
+    pdf_url = Column(String, nullable=True)
+    docx_object_key = Column(String, nullable=True)
+    docx_url = Column(String, nullable=True)
+    started_at = Column(DateTime(timezone=True), nullable=True)
+    completed_at = Column(DateTime(timezone=True), nullable=True)
+
+    user = relationship("User")
+    project = relationship("Project")
+
+    __table_args__ = (
+        Index("ix_draft_generation_jobs_project_created", "project_id", "created_at"),
+    )
+
+
 class ChartGenerationJob(Base):
     """A pollable chart-generation request, from the composer or from chat.
 
