@@ -32,6 +32,7 @@ from app.api.project_audio_api import project_audio_router
 from app.api.projects.project_artifacts_api import project_artifacts_router
 from app.api.projects.project_charts_api import project_charts_router
 from app.api.projects.project_conversations_api import project_conversations_router
+from app.api.projects.project_drafts_api import project_drafts_router
 from app.api.projects.project_papers_api import project_papers_router
 from app.api.projects.projects_api import projects_router
 from app.api.projects.projects_data_table_api import projects_data_table_router
@@ -89,6 +90,7 @@ app.include_router(paper_upload_router, prefix="/api/paper/upload")
 app.include_router(project_audio_router, prefix="/api/projects/audio")
 app.include_router(project_artifacts_router, prefix="/api/projects/artifacts")
 app.include_router(project_charts_router, prefix="/api/projects/charts")
+app.include_router(project_drafts_router, prefix="/api/projects/drafts")
 app.include_router(paper_tag_router, prefix="/api/paper/tag")
 app.include_router(
     subscription_router, prefix="/api/subscription"

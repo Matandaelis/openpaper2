@@ -11,6 +11,7 @@ import {
     Plus,
     Search,
     Unlink,
+    FilePlus2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -219,6 +220,25 @@ export function ProjectRail({ onNavigate }: ProjectRailProps) {
                     )}
                 </div>
             </div>
+
+            {/* Drafts */}
+            {!isViewer && (
+                <div className="border-t px-3 py-2">
+                    <Link
+                        href={`/projects/${projectId}/drafts`}
+                        onClick={onNavigate}
+                        className={cn(
+                            "flex items-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors",
+                            pathname.endsWith("/drafts")
+                                ? "bg-blue-50 font-medium text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
+                                : "text-foreground hover:bg-accent",
+                        )}
+                    >
+                        <FilePlus2 className="h-3.5 w-3.5 shrink-0" />
+                        Research drafts
+                    </Link>
+                </div>
+            )}
 
             {/* Chats */}
             <div className="flex min-h-0 flex-1 flex-col border-t pt-2">
