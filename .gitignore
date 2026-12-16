@@ -68,3 +68,61 @@ build_*tex.sh
 # deliberately COMMITTED. It is manufactured from the PDFs in
 # server/evals/seed_data/ by `scripts/dev build-fixture`, holds no real user
 # data, and has to be present for a fresh checkout to come up with usable data.
+# Python
+*.pyc
+*.py[cod]
+*$py.class
+__pycache__/
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Cache files
+.citation_cache_*.json
+
+# Temporary
+tmp/
+temp/
+*.tmp
+WORKPLAN-*.md
+
+# Test outputs
+tests/outputs/
+outputs/
+test_results/
+
+# Generated outputs (keep examples/)
+THESIS_OUTPUT.*
+.venv-modal/
+
+# Generated thesis output directories
+output_thesis*/
+thesis_*/
+theses_output/
+section_comparison/
+
+# Generated JSON artifacts
+quality_test_results.json
+token_usage.json
